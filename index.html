@@ -1,0 +1,1600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English by Omar — Complete 3D Course</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#05060f; --stroke:rgba(255,255,255,.12);
+  --cyan:#38e8dd; --violet:#8b5cf6; --pink:#f472b6;
+  --text:#e9eefc; --muted:#98a3c2; --radius:20px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;
+  background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;line-height:1.55}
+
+.orb{position:fixed;border-radius:50%;filter:blur(95px);opacity:.55;pointer-events:none;z-index:0}
+.orb.a{width:540px;height:540px;background:radial-gradient(circle,#3b1e8a,transparent 70%);top:-170px;left:-130px;animation:f1 18s ease-in-out infinite}
+.orb.b{width:470px;height:470px;background:radial-gradient(circle,#0c6b6b,transparent 70%);bottom:-150px;right:-110px;animation:f2 22s ease-in-out infinite}
+.orb.c{width:390px;height:390px;background:radial-gradient(circle,#7a1a4d,transparent 70%);top:46%;left:56%;animation:f1 26s ease-in-out infinite reverse}
+@keyframes f1{50%{transform:translate(60px,50px) scale(1.15)}}
+@keyframes f2{50%{transform:translate(-70px,-40px) scale(1.1)}}
+
+/* ===== NAV ===== */
+.nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:18px;
+  padding:12px clamp(16px,4vw,48px);
+  background:rgba(5,6,15,.72);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--stroke)}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.4px;white-space:nowrap}
+.brand .dot{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--cyan),var(--violet));color:#04121a;font-weight:800;font-size:.85rem;
+  box-shadow:0 0 22px rgba(56,232,221,.5)}
+.nav-links{display:flex;gap:24px;font-size:.88rem;margin-left:auto}
+.nav-links a{color:var(--muted);text-decoration:none;transition:.25s;position:relative}
+.nav-links a:hover{color:var(--cyan)}
+.nav-links a.active{color:var(--cyan)}
+.nav-links a.active::after{content:"";position:absolute;bottom:-4px;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--cyan),var(--violet));border-radius:2px}
+.nav-cta{padding:9px 18px;border-radius:12px;text-decoration:none;
+  background:linear-gradient(135deg,var(--cyan),var(--violet));color:#04121a;
+  font-weight:700;font-size:.82rem;white-space:nowrap;
+  box-shadow:0 10px 22px -12px rgba(56,232,221,.7);transition:.25s}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 16px 28px -12px rgba(139,92,246,.8)}
+@media(max-width:900px){.nav-links{display:none}}
+
+/* ===== HERO ===== */
+.hero{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;
+  align-items:center;padding:clamp(40px,7vw,90px) clamp(16px,4vw,48px);
+  max-width:1200px;margin:auto}
+@media(max-width:860px){.hero{grid-template-columns:1fr;text-align:center}}
+h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.1;font-weight:800;letter-spacing:-1.2px}
+h1 span{background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);margin-top:18px;max-width:520px;font-size:1.02rem}
+@media(max-width:860px){.lead{margin-inline:auto}}
+.cta{display:flex;gap:14px;margin-top:28px;flex-wrap:wrap;justify-content:inherit}
+@media(max-width:860px){.cta{justify-content:center}}
+.btn{padding:13px 26px;border-radius:14px;font:inherit;font-weight:600;font-size:.92rem;
+  border:1px solid var(--stroke);cursor:pointer;text-decoration:none;display:inline-block;
+  color:var(--text);background:rgba(255,255,255,.05);transition:.3s}
+.btn:hover{transform:translateY(-4px);border-color:var(--cyan);box-shadow:0 16px 30px -16px var(--cyan)}
+.btn.primary{background:linear-gradient(135deg,var(--cyan),var(--violet));color:#04121a;border:none;
+  box-shadow:0 16px 34px -16px rgba(56,232,221,.9)}
+
+/* ===== CUBE ===== */
+.scene{perspective:900px;display:grid;place-items:center;min-height:340px}
+.cube{position:relative;width:180px;height:180px;transform-style:preserve-3d;
+  transform:rotateX(-18deg) rotateY(0deg);animation:spin 22s linear infinite;
+  cursor:grab;touch-action:none}
+.cube:active{cursor:grabbing}
+.cube.paused{animation:none}
+@keyframes spin{from{transform:rotateX(-18deg) rotateY(0)}to{transform:rotateX(-18deg) rotateY(360deg)}}
+.cface{position:absolute;width:180px;height:180px;border-radius:16px;display:grid;place-items:center;
+  text-align:center;padding:12px;font-weight:700;font-size:.92rem;color:#fff;
+  border:1px solid rgba(255,255,255,.28);
+  background:linear-gradient(145deg,rgba(56,232,221,.20),rgba(139,92,246,.26));
+  backdrop-filter:blur(6px);
+  box-shadow:inset 0 0 30px rgba(255,255,255,.10),0 0 26px rgba(56,232,221,.18)}
+.cface small{display:block;font-weight:400;font-size:.72rem;color:#cfe3ff;margin-top:6px;opacity:.85}
+.f1{transform:translateZ(90px)}
+.f2{transform:rotateY(180deg) translateZ(90px)}
+.f3{transform:rotateY(90deg) translateZ(90px)}
+.f4{transform:rotateY(-90deg) translateZ(90px)}
+.f5{transform:rotateX(90deg) translateZ(90px)}
+.f6{transform:rotateX(-90deg) translateZ(90px)}
+
+/* ===== SECTIONS ===== */
+.section{position:relative;z-index:1;padding:clamp(40px,6vw,80px) clamp(16px,4vw,48px);
+  max-width:1200px;margin:auto;scroll-margin-top:90px}
+.sec-head{margin-bottom:34px}
+.sec-head .tag{color:var(--cyan);font-size:.76rem;letter-spacing:3px;text-transform:uppercase;font-weight:600}
+.sec-head h2{font-size:clamp(1.5rem,3.4vw,2.2rem);margin-top:8px}
+.sec-head p{color:var(--muted);margin-top:8px;max-width:620px;font-size:.95rem}
+
+/* ===== STUDY HUB (new section) ===== */
+.hub-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.hub-card{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
+  border:1px solid var(--stroke);border-radius:22px;padding:28px;
+  box-shadow:0 30px 60px -34px #000;position:relative;overflow:hidden}
+.hub-card::before{content:"";position:absolute;top:-40px;right:-40px;width:140px;height:140px;
+  border-radius:50%;filter:blur(50px);opacity:.55;pointer-events:none}
+.hub-card.word-day::before{background:var(--cyan)}
+.hub-card.quote-day::before{background:var(--violet)}
+.hub-card.goals-day::before{background:var(--pink)}
+.hub-label{font-size:.72rem;letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--cyan);font-weight:700;margin-bottom:16px;position:relative;z-index:1}
+.hub-card h3{font-size:2rem;font-weight:800;line-height:1.15;
+  background:linear-gradient(90deg,#e9eefc,#c3e9f4);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  position:relative;z-index:1}
+.hub-ar{color:var(--cyan);font-size:1.1rem;margin-top:4px;font-weight:500}
+.hub-ex{color:#c9d3ee;font-size:.9rem;font-style:italic;
+  border-left:2px solid var(--violet);padding-left:12px;margin:16px 0;
+  position:relative;z-index:1}
+.hub-speak{padding:9px 18px;border-radius:12px;
+  background:rgba(56,232,221,.14);border:1px solid rgba(56,232,221,.35);
+  color:var(--cyan);cursor:pointer;font:inherit;font-size:.82rem;font-weight:600;
+  transition:.25s;position:relative;z-index:1}
+.hub-speak:hover{background:rgba(56,232,221,.26);transform:translateY(-2px)}
+.hub-speak.speaking{background:var(--cyan);color:#04121a}
+.hub-quote{font-size:1.08rem;line-height:1.55;font-weight:500;color:#dbe4ff;
+  font-style:italic;position:relative;z-index:1}
+.hub-quote-ar{color:var(--muted);font-size:.88rem;margin-top:14px;font-style:italic;
+  padding-top:10px;border-top:1px solid rgba(255,255,255,.08);position:relative;z-index:1}
+.goal-row{display:flex;justify-content:space-between;font-size:.82rem;
+  color:var(--muted);margin-top:12px;margin-bottom:6px;position:relative;z-index:1}
+.goal-row:first-of-type{margin-top:0}
+.goal-num{color:var(--cyan);font-weight:700}
+.goal-bar{height:8px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden}
+.goal-bar i{display:block;height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,var(--cyan),var(--violet));transition:width .5s ease}
+
+/* ===== FILTERS ===== */
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:32px}
+.filter-btn{padding:9px 20px;border-radius:12px;border:1px solid var(--stroke);
+  background:rgba(255,255,255,.04);color:var(--muted);cursor:pointer;font:inherit;
+  font-size:.82rem;font-weight:600;transition:.25s}
+.filter-btn:hover{border-color:var(--cyan);color:var(--text);transform:translateY(-2px)}
+.filter-btn.active{background:linear-gradient(135deg,rgba(56,232,221,.24),rgba(139,92,246,.24));
+  border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 22px -6px rgba(56,232,221,.5)}
+
+/* ===== CARDS ===== */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:24px}
+.card{perspective:1100px;height:305px;cursor:pointer;transition:opacity .4s,transform .4s}
+.card.hidden{display:none}
+.tilt{height:100%;transform-style:preserve-3d;transition:transform .12s ease-out;will-change:transform}
+.flip{position:relative;height:100%;transform-style:preserve-3d;
+  transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.card.flipped .flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:var(--radius);padding:24px;
+  display:flex;flex-direction:column;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border:1px solid var(--stroke);
+  background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.02));
+  box-shadow:0 26px 50px -24px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.16);
+  overflow:hidden}
+.face.back{transform:rotateY(180deg);
+  background:linear-gradient(160deg,rgba(139,92,246,.24),rgba(56,232,221,.07))}
+.num{font-size:.72rem;letter-spacing:2px;color:var(--cyan);font-weight:700}
+.face h3{font-size:1.22rem;margin-top:8px;line-height:1.25}
+.ar{color:var(--muted);font-size:.85rem;margin-top:4px}
+.hint{margin-top:auto;font-size:.76rem;color:var(--muted);letter-spacing:.5px}
+.face.back h4{font-size:.95rem;color:var(--cyan);margin-bottom:10px}
+.face.back ul{list-style:none;font-size:.83rem;color:#dbe4ff;display:grid;gap:7px}
+.face.back li::before{content:"▸ ";color:var(--cyan)}
+.face.back .ex{margin-top:auto;font-size:.8rem;color:#b9c6e6;font-style:italic;
+  border-left:2px solid var(--violet);padding-left:10px}
+.speak-btn{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:10px;
+  background:rgba(56,232,221,.12);border:1px solid rgba(56,232,221,.3);color:var(--cyan);
+  cursor:pointer;font-size:.85rem;display:grid;place-items:center;transition:.22s;z-index:5}
+.speak-btn:hover{background:rgba(56,232,221,.24);transform:scale(1.1)}
+.speak-btn.speaking{background:var(--cyan);color:#04121a}
+
+/* ===== PANELS / QUIZ ===== */
+.panel{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
+  border:1px solid var(--stroke);border-radius:26px;padding:clamp(20px,3vw,36px);
+  box-shadow:0 40px 80px -42px #000}
+.quiz-tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.qtab{padding:9px 20px;border-radius:12px;border:1px solid var(--stroke);
+  background:rgba(255,255,255,.04);color:var(--muted);cursor:pointer;font:inherit;
+  font-size:.82rem;font-weight:600;transition:.25s}
+.qtab:hover{border-color:var(--violet);color:var(--text)}
+.qtab.active{background:linear-gradient(135deg,rgba(139,92,246,.3),rgba(56,232,221,.2));
+  border-color:var(--violet);color:var(--cyan);box-shadow:0 0 22px -6px rgba(139,92,246,.5)}
+.progress{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-bottom:26px}
+.progress i{display:block;height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,var(--cyan),var(--violet));transition:width .5s ease}
+.q{margin-bottom:26px}
+.q:last-child{margin-bottom:0}
+.q p{font-weight:600;margin-bottom:12px;font-size:.96rem}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{padding:10px 18px;border-radius:12px;border:1px solid var(--stroke);
+  background:rgba(255,255,255,.04);color:var(--text);cursor:pointer;font:inherit;font-size:.9rem;
+  transition:.22s}
+.opt:hover:not(:disabled){transform:translateY(-3px);border-color:var(--cyan);
+  box-shadow:0 12px 24px -14px var(--cyan)}
+.opt.correct{background:rgba(56,232,221,.22);border-color:var(--cyan);color:#c3fdf9}
+.opt.wrong{background:rgba(244,114,182,.2);border-color:var(--pink);color:#ffd6e8}
+.opt:disabled{cursor:default}
+.fb{margin-top:10px;font-size:.86rem}
+.score{margin-top:24px;font-weight:600;color:var(--cyan)}
+
+/* ===== CHALLENGE ===== */
+.game-tabs{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+.gtab{padding:14px 22px;border-radius:16px;border:1px solid var(--stroke);
+  background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
+  color:var(--text);cursor:pointer;font:inherit;font-size:.9rem;font-weight:600;
+  transition:.3s;display:flex;align-items:center;gap:10px}
+.gtab:hover{border-color:var(--cyan);transform:translateY(-3px)}
+.gtab.active{background:linear-gradient(135deg,rgba(56,232,221,.24),rgba(139,92,246,.24));
+  border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 22px -6px rgba(56,232,221,.6)}
+.exam-header{display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:22px;flex-wrap:wrap;gap:16px}
+.timer-wrap{flex:1;min-width:200px}
+.timer-wrap .lbl{font-size:.72rem;color:var(--muted);letter-spacing:2px;text-transform:uppercase}
+.timer-bar{height:10px;border-radius:99px;background:rgba(255,255,255,.08);
+  overflow:hidden;margin-top:6px}
+.timer-bar i{display:block;height:100%;width:100%;border-radius:99px;
+  background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink));
+  transition:width 1s linear}
+.timer-bar.danger i{background:linear-gradient(90deg,var(--pink),#ff4d6d)}
+.exam-score{font-size:1.8rem;font-weight:800;color:var(--cyan);line-height:1}
+.exam-score small{font-size:.72rem;color:var(--muted);font-weight:400;display:block;
+  letter-spacing:1px;margin-top:4px}
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+@media(max-width:600px){.match-grid{grid-template-columns:1fr}}
+.match-col{display:flex;flex-direction:column;gap:10px}
+.match-item{padding:14px 18px;border-radius:14px;border:1px solid var(--stroke);
+  background:rgba(255,255,255,.04);color:var(--text);cursor:pointer;font:inherit;
+  font-size:.95rem;font-weight:500;transition:.25s;text-align:center}
+.match-item:hover:not(.matched):not(.selected){transform:translateY(-3px);
+  border-color:var(--cyan);box-shadow:0 12px 24px -14px var(--cyan)}
+.match-item.selected{border-color:var(--cyan);background:rgba(56,232,221,.18);
+  color:var(--cyan);transform:scale(1.03)}
+.match-item.matched{opacity:.35;pointer-events:none;
+  background:rgba(56,232,221,.1);border-color:rgba(56,232,221,.3)}
+.match-item.wrong{animation:shake .4s;border-color:var(--pink);
+  background:rgba(244,114,182,.18)}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.scramble-word{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:24px 0;min-height:60px}
+.scramble-letter{width:52px;height:56px;border-radius:12px;
+  border:1px solid var(--stroke);background:rgba(255,255,255,.06);
+  display:grid;place-items:center;font-size:1.4rem;font-weight:700;
+  cursor:pointer;transition:.2s;user-select:none}
+.scramble-letter:hover:not(.used){transform:translateY(-4px);
+  border-color:var(--cyan);box-shadow:0 12px 22px -14px var(--cyan)}
+.scramble-letter.used{opacity:.25;pointer-events:none}
+.scramble-answer{display:flex;justify-content:center;gap:6px;min-height:60px;
+  margin:20px 0;flex-wrap:wrap}
+.answer-slot{width:52px;height:56px;border-radius:12px;
+  border:2px dashed rgba(255,255,255,.18);display:grid;place-items:center;
+  font-size:1.4rem;font-weight:700;color:var(--cyan);cursor:pointer;transition:.2s}
+.answer-slot.filled{border-style:solid;border-color:var(--cyan);
+  background:rgba(56,232,221,.14)}
+
+/* ===== MEDIA ===== */
+.media{display:grid;grid-template-columns:1.15fr .85fr;gap:24px}
+@media(max-width:860px){.media{grid-template-columns:1fr}}
+.video-poster{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;
+  display:grid;place-items:center;gap:14px;text-align:center;padding:20px;
+  background:radial-gradient(circle at 30% 30%,#1b2a6b,#0a0f24 72%);
+  border:1px solid var(--stroke);cursor:pointer}
+.video-poster iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.play{width:74px;height:74px;border-radius:50%;border:none;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--cyan),var(--violet));color:#04121a;font-size:24px;cursor:pointer;
+  box-shadow:0 0 0 10px rgba(56,232,221,.08),0 20px 40px -14px rgba(56,232,221,.65);
+  animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 22px rgba(56,232,221,.02),0 20px 40px -14px rgba(56,232,221,.9)}}
+.video-poster p{font-size:.86rem;color:#cdd8f5}
+.note{font-size:.86rem;color:var(--muted);line-height:1.6;padding:20px}
+.note code{background:rgba(56,232,221,.14);color:var(--cyan);padding:2px 7px;border-radius:6px;font-size:.82rem}
+.pdf-row{display:flex;flex-direction:column;gap:14px;margin-top:18px}
+.pdf{display:flex;align-items:center;gap:14px;padding:16px;border-radius:16px;
+  border:1px solid var(--stroke);background:rgba(255,255,255,.04);
+  transition:.28s;cursor:pointer;text-align:left;color:inherit;font:inherit;width:100%}
+.pdf:hover{transform:translateY(-4px) rotateX(6deg);border-color:var(--violet);
+  box-shadow:0 20px 36px -22px var(--violet)}
+.pdf .ico{width:44px;height:44px;flex:0 0 44px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--pink),var(--violet));font-size:.72rem;font-weight:800;color:#16041a}
+.pdf strong{display:block;font-size:.9rem}
+.pdf span{font-size:.76rem;color:var(--muted)}
+
+/* ===== REVEAL ===== */
+.reveal{opacity:0;transform:translateY(28px);
+  transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ===== TOAST ===== */
+.toast-container{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);
+  z-index:200;display:flex;flex-direction:column-reverse;gap:10px;pointer-events:none}
+.toast{padding:11px 20px;border-radius:14px;background:rgba(10,14,28,.96);
+  border:1px solid var(--stroke);font-size:.85rem;font-weight:600;color:var(--text);
+  box-shadow:0 16px 40px -16px #000;backdrop-filter:blur(10px);
+  animation:toastIn .35s cubic-bezier(.2,.8,.2,1);white-space:nowrap;max-width:90vw;
+  overflow:hidden;text-overflow:ellipsis}
+.toast.badge{border-color:rgba(244,114,182,.5);color:#ffd6e8}
+@keyframes toastIn{from{opacity:0;transform:translateY(20px) scale(.9)}to{opacity:1;transform:none}}
+.toast.out{animation:toastOut .35s forwards}
+@keyframes toastOut{to{opacity:0;transform:translateY(-10px) scale(.92)}}
+
+footer{position:relative;z-index:1;text-align:center;padding:46px 20px 60px;
+  color:var(--muted);font-size:.85rem;border-top:1px solid var(--stroke);margin-top:40px}
+footer b{color:var(--cyan)}
+</style>
+</head>
+<body>
+
+<div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
+
+<!-- ===== NAV ===== -->
+<nav class="nav">
+  <div class="brand"><div class="dot">EO</div> English by Omar</div>
+  <div class="nav-links">
+    <a href="#studyHub" data-section="studyHub">Study Hub</a>
+    <a href="#lessons" data-section="lessons">Lessons</a>
+    <a href="#practice" data-section="practice">Practice</a>
+    <a href="#challenge" data-section="challenge">Challenge</a>
+    <a href="#media" data-section="media">Videos &amp; PDF</a>
+  </div>
+  <a href="#studyHub" class="nav-cta">📅 Today</a>
+</nav>
+
+<!-- ===== HERO ===== -->
+<header class="hero">
+  <div>
+    <h1>Learn English in <span>3D</span> —<br>the complete course.</h1>
+    <p class="lead">
+      All lessons from <strong>“English by Omar”</strong> in one interactive page.
+      Flip cards, spin the cube, take the quizzes, and play the challenge games.
+      From pronouns to conditionals — learn, practise, and win!
+    </p>
+    <div class="cta">
+      <a class="btn primary" href="#studyHub">Open Study Hub</a>
+      <a class="btn" href="#lessons">Browse Lessons</a>
+    </div>
+  </div>
+  <div class="scene">
+    <div class="cube" id="cube">
+      <div class="cface f1">Pronouns<small>الضمائر</small></div>
+      <div class="cface f2">Verbs<small>الأفعال</small></div>
+      <div class="cface f3">Tenses<small>الأزمنة</small></div>
+      <div class="cface f4">Conditionals<small>الجمل الشرطية</small></div>
+      <div class="cface f5">Passive<small>المبني للمجهول</small></div>
+      <div class="cface f6">Games<small>الألعاب</small></div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== STUDY HUB (new section replacing XP/levels) ===== -->
+<section class="section" id="studyHub">
+  <div class="sec-head reveal">
+    <div class="tag">Today at a Glance</div>
+    <h2>Your Study Hub</h2>
+    <p>Fresh content every day — learn a new word, get inspired, and track today's practice.</p>
+  </div>
+  <div class="hub-grid reveal">
+    <div class="hub-card word-day">
+      <div class="hub-label">📖 Word of the Day</div>
+      <h3 id="wotdWord">Serendipity</h3>
+      <div class="hub-ar" id="wotdMeaning">حظ سعيد</div>
+      <p class="hub-ex" id="wotdExample">"Finding that book was pure serendipity."</p>
+      <button class="hub-speak" id="wotdSpeak">🔊 Pronounce</button>
+    </div>
+    <div class="hub-card quote-day">
+      <div class="hub-label">💭 Quote of the Day</div>
+      <p class="hub-quote" id="quoteText">"Patience is a key to relief."</p>
+      <p class="hub-quote-ar" id="quoteAr">الصبر مفتاح الفرج</p>
+    </div>
+    <div class="hub-card goals-day">
+      <div class="hub-label">🎯 Today's Goals</div>
+      <div class="goal-row"><span>Cards flipped</span><span class="goal-num" id="goalCards">0 / 10</span></div>
+      <div class="goal-bar"><i id="goalCardsBar"></i></div>
+      <div class="goal-row"><span>Quiz correct</span><span class="goal-num" id="goalQuiz">0 / 15</span></div>
+      <div class="goal-bar"><i id="goalQuizBar"></i></div>
+      <div class="goal-row"><span>Games played</span><span class="goal-num" id="goalGames">0 / 3</span></div>
+      <div class="goal-bar"><i id="goalGamesBar"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LESSONS ===== -->
+<section class="section" id="lessons">
+  <div class="sec-head reveal">
+    <div class="tag">All 21 Lessons</div>
+    <h2>Tap any card to flip it</h2>
+    <p>Filter by category, hover for a 3D tilt, then click to reveal the rule and example.</p>
+  </div>
+  <div class="filters reveal">
+    <button class="filter-btn active" data-filter="all">All Lessons</button>
+    <button class="filter-btn" data-filter="pronouns">Pronouns</button>
+    <button class="filter-btn" data-filter="verbs">Verbs</button>
+    <button class="filter-btn" data-filter="tenses">Tenses</button>
+    <button class="filter-btn" data-filter="grammar">Grammar</button>
+  </div>
+  <div class="cards" id="cardGrid">
+
+    <div class="card reveal" data-cat="pronouns"><div class="tilt"><div class="flip">
+      <div class="face"><div class="num">LESSON 01</div><h3>Personal Pronouns</h3>
+      <div class="ar">الضمائر الشخصية</div><div class="hint">Tap to flip ⟲</div></div>
+      <div class="face back"><h4>Subject / Object</h4><ul>
+        <li>Subject: I, you, he, she, it, we, they</li>
+        <li>Object: me, you, him, her, it, us, them</li>
+        <li>They replace a repeated noun</li></ul>
+        <div class="ex">Samy visited <b>me</b> yesterday.</div></div>
+    </div></div></div>
+
+    <div class="card reveal" data-cat="pronouns"><div class="tilt"><div class="flip">
+      <div class="face"><div class="num">LESSON 02</div><h3>Possessive Pronouns</h3>
+      <div class="ar">ضمائر الملكية</div><div class="hint">Tap to flip ⟲</div></div>
+      <div class="face back"><h4>Adjective vs. Pronoun</h4><ul>
+        <li>my / mine · your / yours</li>
+        <li>his / his · her / hers</li>
+        <li>our / ours · their / theirs</li></ul>
+        <div class="ex">It is <b>my</b> pen. / It is <b>mine</b>.</div></div>
+    </div></div></div>
+
+    <div class="card reveal" data-cat="pronouns"><div class="tilt"><div class="flip">
+      <div class="face"><div class="num">LESSON 03</div><h3>Reflexive Pronouns</h3>
+      <div class="ar">الضمائر المنعكسة</div><div class="hint">Tap to flip ⟲</div></div>
+      <div class="face back"><h4>-self / -selves</h4><ul>
+        <li>myself, yourself, himself</li>
+        <li>herself, itself, ourselves</li>
+        <li>yourselves, themselves</li></ul>
+        <div class="ex">I blamed <b>myself</b>. / Mr. Ahmed <b>himself</b> visited me.</div></div>
+    </div></div></div>
+
+    <div class="card reveal" data-cat="pronouns"><div class="tilt"><div class="flip">
+      <div class="face"><div class="num">LESSON 04</div><h3>Demonstratives</h3>
+      <div class="ar">صفات وضمائر الإشارة</div><div class="hint">Tap to flip ⟲</div></div>
+      <div class="face back"><h4>Near &amp; Far</h4><ul>
+        <li>Near: this · these</li>
+        <li>Far: that · those</li>
+        <li>+ noun = adjective | alone = pronoun</li></ul>
+        <div class="ex"><b>These</b> pupils are very clever.</div></div>
+    </div></div></div>
+
+    <div class="card reveal" data-cat="verbs"><div class="tilt"><div class="flip">
+      <div class="face"><div class="num">LESSON 05</div><h3>The Verb</h3>
+      <div class="ar">فعل الجملة</div><div class="hint">Tap to flip ⟲</div></div>
+      <div class="face back"><h4>Full vs. Helping</h4><ul>
+        <li>Full verbs: travel, visit, give</li>
+        <li>Helping verbs: be, do, have</li>
+        <li>Used in negation, questions, passive</li></ul>
+        <div class="ex">He always <b>travels</b> to France.</div></div>
+    </div></div></div>
+
+    <div class="card reveal" data-cat="verbs"><div class="tilt"><div class="flip">
+      <div class="face"><div class="num">LESSON 06</div><h3>Forms of the Verb</h3>
+      <div class="ar">أشكال الفعل</div><div class="hint">Tap to flip ⟲</div></div>
+      <div class="face back"><h4>Six forms</h4><ul>
+        <li>(to) play · play · plays</li>
+        <li>played · played · playing</li>
+        <li>Irregular: sing · sang · sung</li></ul>
+        <div class="ex">He has <b>gone</b> home.</div></div>
+    </div></div></div>
+
+    <div class="card reveal" data-cat="verbs"><div class="tilt"><div class="flip">
+      <div class="face"><div class="num">LESSON 07</div><h3>Verb To Be</h3>
+      <div class="ar">أفعال الكينونة</div><div class="hint">Tap to flip ⟲</div></div>
+      <div class="face back"><h4>am / is / are · was / were</h4><ul>
+        <li>I <b>am</b> · He/She/It <b>is</b> · We/You/They <b>are</b></li>
+        <li>Past: <b>was</b> (I, he, she, it) / <b>were</b> (we, you, they)</li>
+        <li>Negative: add <b>not</b> after the verb</li></ul>
+        <div class="ex">Was she angry yesterday?</div></div>
+    </div></div></div>
+
+    <div class="card reveal" data-cat="verbs"><div class="tilt"><div class="flip">
+      <div class="face"><div class="num">LESSON 08</div><h3>Verb To Do</h3>
+      <div class="ar">أفعال يفعل</div><div class="hint">Tap to flip ⟲</div></div>
+      <div class="face back"><h4>do / does / did</h4><ul>
+        <li>do (I, you, we, they)</li>
+        <li>does (he, she, it)</li>
+        <li>did (all — past)</li></ul>
+        <div class="ex"><b>Do</b> you like coffee?</div></div>
+    </div></div></div>
+
+    <div class="card reveal" data-cat="verbs"><div class="tilt"><div class="flip">
+      <div class="face"><div class="num">LESSON 09</div><h3>Verb To Have</h3>
+      <div class="ar">أفعال يمتلك</div><div class="hint">Tap to flip ⟲</div></div>
+      <div class="face back"><h4>have / has / had</h4><ul>
+        <li>have (I, you, we, they)</li>
+        <li>has (he, she, it)</li>
+        <li>had (all — past / perfect)</li></ul>
+        <div class="ex">He <b>has</b> gone home.</div></div>
+    </div></div></div>
+
+    <div class="card reveal" data-cat="verbs"><div class="tilt"><div class="flip">
+      <div class="face"><div class="num">LESSON 10</div><h3>Defective Verbs</h3>
+      <div class="ar">الأفعال الناقصة</div><div class="hint">Tap to flip ⟲</div></div>
+      <div class="face back"><h4>Modal verbs</h4><ul>
+        <li>can, could, may, might</li>
+        <li>must, should, would</li>
+        <li>No -s, no -ing, no -ed</li></ul>
+        <div class="ex">You <b>should</b> help the old man.</div></div>
+    </div></div></div>
+
+    <div class="card reveal" data-cat="tenses"><div class="tilt"><div class="flip">
+      <div class="face"><div class="num">LESSON 11</div><h3>Present Simple</h3>
+      <div class="ar">المضارع البسيط</div><div class="hint">Tap to flip ⟲</div></div>
+      <div class="face back"><h4>V1 / V1 + s</h4><ul>
+        <li>Habits and facts</li>
+        <li>Keywords: always, usually, every day</li>
+        <li>3rd person singular adds <b>s</b></li></ul>
+        <div class="ex">He always <b>travels</b> to France.</div></div>
+    </div></div></div>
+
+    <div class="card reveal" data-cat="tenses"><div class="tilt"><div class="flip">
+      <div class="face"><div class="num">LESSON 12</div><h3>Past Simple</h3>
+      <div class="ar">الماضي البسيط</div><div class="hint">Tap to flip ⟲</div></div>
+      <div class="face back"><h4>V2 (past form)</h4><ul>
+        <li>Completed past actions</li>
+        <li>Keywords: yesterday, ago, last week</li>
+        <li>Regular: +ed · Irregular: sing → sang</li></ul>
+        <div class="ex">Samy <b>visited</b> me yesterday.</div></div>
+    </div></div></div>
+
+    <div class="card reveal" data-cat="tenses"><div class="tilt"><div class="flip">
+      <div class="face"><div class="num">LESSON 13</div><h3>Present Continuous</h3>
+      <div class="ar">المضارع المستمر</div><div class="hint">Tap to flip ⟲</div></div>
+      <div class="face back"><h4>am / is / are + V-ing</h4><ul>
+        <li>Actions happening now</li>
+        <li>Keywords: now, at the moment</li>
+        <li>He <b>is travelling</b> now</li></ul>
+        <div class="ex">He <b>is travelling</b> to France now.</div></div>
+    </div></div></div>
+
+    <div class="card reveal" data-cat="tenses"><div class="tilt"><div class="flip">
+      <div class="face"><div class="num">LESSON 14</div><h3>Past Continuous</h3>
+      <div class="ar">الماضي المستمر</div><div class="hint">Tap to flip ⟲</div></div>
+      <div class="face back"><h4>was / were + V-ing</h4><ul>
+        <li>Ongoing past action</li>
+        <li>Keywords: while, when</li>
+        <li>I <b>was doing</b> my homework</li></ul>
+        <div class="ex">I <b>was doing</b> my homework.</div></div>
+    </div></div></div>
+
+    <div class="card reveal" data-cat="tenses"><div class="tilt"><div class="flip">
+      <div class="face"><div class="num">LESSON 15</div><h3>Present Perfect</h3>
+      <div class="ar">المضارع التام</div><div class="hint">Tap to flip ⟲</div></div>
+      <div class="face back"><h4>have / has + Past Participle</h4><ul>
+        <li>Past action linked to present</li>
+        <li>Keywords: just, already, yet, since, for</li>
+        <li>He <b>has gone</b> home</li></ul>
+        <div class="ex">He <b>has gone</b> home.</div></div>
+    </div></div></div>
+
+    <div class="card reveal" data-cat="tenses"><div class="tilt"><div class="flip">
+      <div class="face"><div class="num">LESSON 16</div><h3>Past Perfect</h3>
+      <div class="ar">الماضي التام</div><div class="hint">Tap to flip ⟲</div></div>
+      <div class="face back"><h4>had + Past Participle</h4><ul>
+        <li>The earlier past action</li>
+        <li>Used before another past action</li>
+        <li>He <b>had left</b> before I arrived</li></ul>
+        <div class="ex">He <b>had left</b> before I arrived.</div></div>
+    </div></div></div>
+
+    <div class="card reveal" data-cat="tenses"><div class="tilt"><div class="flip">
+      <div class="face"><div class="num">LESSON 17</div><h3>Future Simple</h3>
+      <div class="ar">المستقبل البسيط</div><div class="hint">Tap to flip ⟲</div></div>
+      <div class="face back"><h4>will / shall + base verb</h4><ul>
+        <li>Predictions and decisions</li>
+        <li>Keywords: tomorrow, next week</li>
+        <li>We <b>shall visit</b> you tomorrow</li></ul>
+        <div class="ex">We <b>shall visit</b> you tomorrow.</div></div>
+    </div></div></div>
+
+    <div class="card reveal" data-cat="grammar"><div class="tilt"><div class="flip">
+      <div class="face"><div class="num">LESSON 18</div><h3>Conditional Sentences</h3>
+      <div class="ar">الجمل الشرطية (IF)</div><div class="hint">Tap to flip ⟲</div></div>
+      <div class="face back"><h4>Zero · First · Second · Third</h4><ul>
+        <li>Zero: If + present, present</li>
+        <li>First: If + present, will + base</li>
+        <li>Second: If + past, would + base</li>
+        <li>Third: If + had + PP, would have + PP</li></ul>
+        <div class="ex">If it rains, I <b>will stay</b> home.</div></div>
+    </div></div></div>
+
+    <div class="card reveal" data-cat="grammar"><div class="tilt"><div class="flip">
+      <div class="face"><div class="num">LESSON 19</div><h3>Active &amp; Passive</h3>
+      <div class="ar">المبني للمعلوم والمجهول</div><div class="hint">Tap to flip ⟲</div></div>
+      <div class="face back"><h4>Voice</h4><ul>
+        <li>Active: subject + verb + object</li>
+        <li>Passive: object + be + PP + by subject</li>
+        <li>They <b>were given</b> a good lesson</li></ul>
+        <div class="ex">They <b>were given</b> a good lesson yesterday.</div></div>
+    </div></div></div>
+
+    <div class="card reveal" data-cat="grammar"><div class="tilt"><div class="flip">
+      <div class="face"><div class="num">LESSON 20</div><h3>Direct &amp; Indirect Speech</h3>
+      <div class="ar">الكلام المباشر وغير المباشر</div><div class="hint">Tap to flip ⟲</div></div>
+      <div class="face back"><h4>Reported speech</h4><ul>
+        <li>Direct: "I am tired," he said.</li>
+        <li>Indirect: He said (that) he was tired.</li>
+        <li>Change pronouns, tenses, time words</li></ul>
+        <div class="ex">He said (that) he <b>was</b> tired.</div></div>
+    </div></div></div>
+
+    <div class="card reveal" data-cat="grammar"><div class="tilt"><div class="flip">
+      <div class="face"><div class="num">LESSON 21</div><h3>Adjectives</h3>
+      <div class="ar">الصفات</div><div class="hint">Tap to flip ⟲</div></div>
+      <div class="face back"><h4>Comparative &amp; Superlative</h4><ul>
+        <li>Describe nouns</li>
+        <li>Comparative: -er / more + adj</li>
+        <li>Superlative: -est / most + adj</li></ul>
+        <div class="ex">This is the <b>most beautiful</b> garden.</div></div>
+    </div></div></div>
+
+  </div>
+</section>
+
+<!-- ===== PRACTICE ===== -->
+<section class="section" id="practice">
+  <div class="sec-head reveal">
+    <div class="tag">Practice Zone</div>
+    <h2>Test yourself — choose a quiz</h2>
+    <p>120 questions across A1–A2. Pick a topic, answer, and get instant feedback.</p>
+  </div>
+  <div class="panel reveal">
+    <div class="quiz-tabs">
+      <button class="qtab active" data-quiz="pronouns">Pronouns (20)</button>
+      <button class="qtab" data-quiz="verbs">Verbs (25)</button>
+      <button class="qtab" data-quiz="tenses">Tenses (30)</button>
+      <button class="qtab" data-quiz="grammar">Grammar (25)</button>
+      <button class="qtab" data-quiz="mixed">Mixed (20)</button>
+    </div>
+    <div class="progress"><i id="bar"></i></div>
+    <div id="quiz"></div>
+    <div class="score" id="score">Score: 0 / 0</div>
+  </div>
+</section>
+
+<!-- ===== CHALLENGE ===== -->
+<section class="section" id="challenge">
+  <div class="sec-head reveal">
+    <div class="tag">Challenge Zone</div>
+    <h2>Play &amp; master English</h2>
+    <p>Three games with 120 questions and 100+ words — now with A1 and A2 difficulty.</p>
+  </div>
+  <div class="game-tabs reveal">
+    <button class="gtab active" data-game="exam">⏱️ Speed Exam</button>
+    <button class="gtab" data-game="match">🔗 Word Match</button>
+    <button class="gtab" data-game="scramble">🔤 Word Scramble</button>
+  </div>
+  <div class="panel reveal" id="gamePanel"></div>
+</section>
+
+<!-- ===== MEDIA ===== -->
+<section class="section" id="media">
+  <div class="sec-head reveal">
+    <div class="tag">Watch &amp; Download</div>
+    <h2>Lesson videos and PDF notes</h2>
+    <p>Share with students — play the video or download a printable PDF for each part.</p>
+  </div>
+  <div class="media">
+    <div class="panel reveal">
+      <div class="video-poster" id="videoHolder">
+        <button class="play" id="playBtn" aria-label="Play lesson video">▶</button>
+        <p>Lesson Video — Complete Course Overview</p>
+      </div>
+    </div>
+    <div class="panel reveal">
+      <h3 style="font-size:1rem;margin-bottom:4px">PDF Library</h3>
+      <p style="font-size:.83rem;color:var(--muted)">Generated on the fly — click to download.</p>
+      <div class="pdf-row">
+        <button class="pdf" data-pdf="part1"><span class="ico">PDF</span>
+          <span><strong>Part 1 — Pronouns</strong><span>Personal · Possessive · Reflexive · Demonstrative</span></span></button>
+        <button class="pdf" data-pdf="part2"><span class="ico">PDF</span>
+          <span><strong>Part 2 — Verbs</strong><span>To Be · To Do · To Have · Defective · Forms</span></span></button>
+        <button class="pdf" data-pdf="part3"><span class="ico">PDF</span>
+          <span><strong>Part 3 — Tenses</strong><span>Present · Past · Continuous · Perfect · Future</span></span></button>
+        <button class="pdf" data-pdf="part4"><span class="ico">PDF</span>
+          <span><strong>Part 4 — Grammar</strong><span>Conditionals · Passive · Speech · Adjectives</span></span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>Made with ❤ for learners — <b>English by Omar</b> · “Patience is a key to relief.”</footer>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- Independent safety net -->
+<script>
+(function(){function f(){try{var n=document.querySelectorAll('.reveal:not(.in)');for(var i=0;i<n.length;i++)n[i].classList.add('in');}catch(e){}}
+if(document.readyState==='complete'){setTimeout(f,1500);}else{window.addEventListener('load',function(){setTimeout(f,1500);});}})();
+</script>
+
+<!-- ===== MAIN SCRIPT ===== -->
+<script>
+/* =========================================================
+   0) REVEAL SYSTEM (runs first — content never stuck)
+========================================================= */
+(function initReveal(){
+  function revealAll(){var n=document.querySelectorAll('.reveal');for(var i=0;i<n.length;i++)n[i].classList.add('in');}
+  try{
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(es){
+        es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
+      },{threshold:.1});
+      var els=document.querySelectorAll('.reveal');
+      els.forEach(function(el,i){el.style.transitionDelay=(i%6)*60+'ms';io.observe(el);});
+    } else revealAll();
+    setTimeout(function(){var h=document.querySelectorAll('.reveal:not(.in)');for(var j=0;j<h.length;j++)h[j].classList.add('in');},1500);
+  }catch(e){revealAll();}
+})();
+
+/* =========================================================
+   1) TOASTS
+========================================================= */
+function toast(msg,variant){
+  variant=variant||'badge';
+  try{
+    var box=document.getElementById('toastContainer');
+    var el=document.createElement('div');
+    el.className='toast '+variant;el.textContent=msg;box.appendChild(el);
+    setTimeout(function(){el.classList.add('out');setTimeout(function(){el.remove();},400);},2400);
+  }catch(e){}
+}
+
+/* =========================================================
+   2) SESSION STATS + GOALS (no persistence)
+========================================================= */
+var sessionStats={cardsFlipped:0,quizCorrect:0,gamesPlayed:0};
+var GOALS={cards:10,quiz:15,games:3};
+var celebrated={cards:false,quiz:false,games:false};
+
+function updateGoals(){
+  try{
+    var defs=[
+      {key:'cards',cur:sessionStats.cardsFlipped,max:GOALS.cards,bar:'goalCardsBar',lbl:'goalCards'},
+      {key:'quiz',cur:sessionStats.quizCorrect,max:GOALS.quiz,bar:'goalQuizBar',lbl:'goalQuiz'},
+      {key:'games',cur:sessionStats.gamesPlayed,max:GOALS.games,bar:'goalGamesBar',lbl:'goalGames'}
+    ];
+    defs.forEach(function(g){
+      var pct=Math.min(100,(g.cur/g.max)*100);
+      var el=document.getElementById(g.bar);if(el)el.style.width=pct+'%';
+      var lb=document.getElementById(g.lbl);if(lb)lb.textContent=g.cur+' / '+g.max;
+      if(!celebrated[g.key] && g.cur>=g.max){
+        celebrated[g.key]=true;
+        toast('🎉 Goal reached: '+g.max+' '+g.key+'!','badge');
+      }
+    });
+  }catch(e){}
+}
+function trackCardFlip(){sessionStats.cardsFlipped++;updateGoals();}
+function trackQuizCorrect(){sessionStats.quizCorrect++;updateGoals();}
+function trackGamePlayed(){sessionStats.gamesPlayed++;updateGoals();}
+
+/* =========================================================
+   3) WORD & QUOTE OF THE DAY (date-seeded)
+========================================================= */
+var WORDS_OF_DAY=[
+  {en:'Serendipity',ar:'حظ سعيد',ex:'Finding that book was pure serendipity.'},
+  {en:'Resilience',ar:'مرونة وقدرة على التعافي',ex:'Her resilience helped her overcome the loss.'},
+  {en:'Gratitude',ar:'امتنان',ex:'He expressed his gratitude with a smile.'},
+  {en:'Perseverance',ar:'مثابرة',ex:'Perseverance is the key to success.'},
+  {en:'Curiosity',ar:'فضول',ex:'Curiosity drives learning and discovery.'},
+  {en:'Empathy',ar:'تعاطف',ex:'Empathy lets us feel what others feel.'},
+  {en:'Wisdom',ar:'حكمة',ex:'Wisdom comes with experience and reflection.'},
+  {en:'Courage',ar:'شجاعة',ex:'Courage is not the absence of fear.'},
+  {en:'Harmony',ar:'انسجام',ex:'They live in perfect harmony.'},
+  {en:'Optimism',ar:'تفاؤل',ex:'Optimism helps you see the bright side.'},
+  {en:'Diligence',ar:'اجتهاد',ex:'Diligence is the mother of good luck.'},
+  {en:'Integrity',ar:'نزاهة',ex:'He is a man of great integrity.'},
+  {en:'Generosity',ar:'كرم',ex:'Her generosity touched everyone around her.'},
+  {en:'Humility',ar:'تواضع',ex:'True greatness lies in humility.'},
+  {en:'Compassion',ar:'رحمة',ex:'Compassion makes the world a better place.'},
+  {en:'Ambition',ar:'طموح',ex:'Ambition pushes us toward our goals.'},
+  {en:'Dedication',ar:'تفاني',ex:'Her dedication to teaching is inspiring.'},
+  {en:'Creativity',ar:'إبداع',ex:'Creativity turns ideas into reality.'},
+  {en:'Enthusiasm',ar:'حماس',ex:'His enthusiasm is contagious.'},
+  {en:'Patience',ar:'صبر',ex:'Patience is a key to relief.'},
+  {en:'Adventure',ar:'مغامرة',ex:'Life itself is the greatest adventure.'},
+  {en:'Brilliance',ar:'تألق',ex:'Her brilliance shines in every conversation.'},
+  {en:'Tranquility',ar:'سكينة',ex:'He found tranquility by the sea.'},
+  {en:'Vibrant',ar:'نابض بالحياة',ex:'The city has a vibrant nightlife.'},
+  {en:'Splendid',ar:'رائع',ex:'What a splendid view from the top!'},
+  {en:'Magnificent',ar:'عظيم',ex:'The palace was truly magnificent.'},
+  {en:'Diligent',ar:'مجتهد',ex:'She is a diligent student.'},
+  {en:'Commitment',ar:'التزام',ex:'Success requires commitment.'},
+  {en:'Flourish',ar:'يزدهر',ex:'Plants flourish with water and light.'},
+  {en:'Serenity',ar:'صفاء',ex:'Meditation brings inner serenity.'}
+];
+
+var QUOTES_OF_DAY=[
+  {text:'Patience is a key to relief.',ar:'الصبر مفتاح الفرج'},
+  {text:'Knowledge is power.',ar:'المعرفة قوة'},
+  {text:'Practice makes perfect.',ar:'التمرين يجعل الكمال'},
+  {text:'A journey of a thousand miles begins with a single step.',ar:'رحلة الألف ميل تبدأ بخطوة'},
+  {text:'Learning never exhausts the mind.',ar:'التعلم لا يرهق العقل'},
+  {text:'Every day is a new beginning.',ar:'كل يوم بداية جديدة'},
+  {text:'Believe you can, and you are halfway there.',ar:'صدق أنك تستطيع وستكون في منتصف الطريق'},
+  {text:'Mistakes are proof that you are trying.',ar:'الأخطاء دليل على أنك تحاول'},
+  {text:'The future belongs to those who believe in their dreams.',ar:'المستقبل لمن يؤمن بأحلامه'},
+  {text:'Quality is not an act, it is a habit.',ar:'الجودة ليست فعلاً بل عادة'},
+  {text:'The secret of getting ahead is getting started.',ar:'سر التقدم هو البدء'},
+  {text:'Your only limit is you.',ar:'الحد الوحيد هو أنت'},
+  {text:'Dream big. Start small. Act now.',ar:'احلم كبيراً وابدأ صغيراً وافعل الآن'},
+  {text:'Great things never came from comfort zones.',ar:'الأشياء العظيمة لا تأتي من مناطق الراحة'},
+  {text:'The expert in anything was once a beginner.',ar:'الخبير في أي شيء كان يوماً مبتدئاً'},
+  {text:'Every accomplishment starts with the decision to try.',ar:'كل إنجاز يبدأ بقرار المحاولة'},
+  {text:'Learn as if you will live forever.',ar:'تعلم كأنك ستعيش للأبد'},
+  {text:'An investment in knowledge pays the best interest.',ar:'الاستثمار في المعرفة يدفع أفضل الفوائد'},
+  {text:'Be patient with yourself.',ar:'كن صبوراً مع نفسك'},
+  {text:'Fall seven times, stand up eight.',ar:'اسقط سبعاً وقف ثمانياً'},
+  {text:'Don\u2019t stop when you\u2019re tired. Stop when you\u2019re done.',ar:'لا تتوقف حين تتعب، توقف حين تنتهي'},
+  {text:'You don\u2019t have to be great to start, but you have to start to be great.',ar:'لا يجب أن تكون رائعاً لتبدأ، لكن يجب أن تبدأ لتكون رائعاً'},
+  {text:'Small steps every day add up to big results.',ar:'خطوات صغيرة كل يوم تصنع نتائج كبيرة'},
+  {text:'The best time to plant a tree was 20 years ago. The second best time is now.',ar:'أفضل وقت لزراعة شجرة كان قبل 20 عاماً، وثاني أفضل وقت هو الآن'},
+  {text:'What you do today can improve all your tomorrows.',ar:'ما تفعله اليوم يحسن كل غدك'},
+  {text:'Push yourself, because no one else is going to do it for you.',ar:'ادفع نفسك للأمام، فلن يفعلها أحد غيرك'},
+  {text:'Do something today that your future self will thank you for.',ar:'افعل شيئاً اليوم سيشكرك عليه مستقبلك'},
+  {text:'Success is the sum of small efforts repeated.',ar:'النجاح هو مجموع الجهود الصغيرة المتكررة'},
+  {text:'Learn from yesterday, live for today, hope for tomorrow.',ar:'تعلم من الأمس وعش اليوم وارجُ الغد'},
+  {text:'The beautiful thing about learning is that no one can take it away from you.',ar:'الجمال في التعلم أنه لا أحد يستطيع أخذه منك'}
+];
+
+function initDailyContent(){
+  try{
+    var dayIndex=Math.floor(Date.now()/864e5);
+    var w=WORDS_OF_DAY[dayIndex % WORDS_OF_DAY.length];
+    var q=QUOTES_OF_DAY[dayIndex % QUOTES_OF_DAY.length];
+    document.getElementById('wotdWord').textContent=w.en;
+    document.getElementById('wotdMeaning').textContent=w.ar;
+    document.getElementById('wotdExample').textContent='"'+w.ex+'"';
+    document.getElementById('quoteText').textContent='"'+q.text+'"';
+    document.getElementById('quoteAr').textContent=q.ar;
+    document.getElementById('wotdSpeak').addEventListener('click',function(e){
+      e.preventDefault();speak(w.en,e.currentTarget);
+    });
+  }catch(e){}
+}
+
+/* =========================================================
+   4) SPEECH
+========================================================= */
+function speak(text,btn){
+  if(!('speechSynthesis' in window)){toast('Speech not supported','badge');return;}
+  try{
+    window.speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(text);
+    u.lang='en-US';u.rate=0.92;u.pitch=1;
+    if(btn){btn.classList.add('speaking');
+      u.onend=function(){btn.classList.remove('speaking');};
+      u.onerror=function(){btn.classList.remove('speaking');};}
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+/* Add 🔊 to every card */
+document.querySelectorAll('.card').forEach(function(card){
+  var h3=card.querySelector('.face h3');if(!h3)return;
+  var title=h3.textContent.trim();
+  var btn=document.createElement('button');
+  btn.className='speak-btn';btn.type='button';btn.textContent='🔊';
+  btn.setAttribute('aria-label','Pronounce title');
+  btn.addEventListener('click',function(e){e.stopPropagation();speak(title,btn);});
+  card.querySelector('.face').appendChild(btn);
+});
+
+/* =========================================================
+   5) DRAGGABLE CUBE
+========================================================= */
+(function initCube(){
+  var cube=document.getElementById('cube');if(!cube)return;
+  var dragging=false,px=0,py=0,rx=-18,ry=0;
+  cube.addEventListener('pointerdown',function(e){
+    dragging=true;cube.classList.add('paused');px=e.clientX;py=e.clientY;
+    cube.style.transform='rotateX('+rx+'deg) rotateY('+ry+'deg)';
+    try{cube.setPointerCapture(e.pointerId);}catch(err){}
+  });
+  cube.addEventListener('pointermove',function(e){
+    if(!dragging)return;
+    ry+=(e.clientX-px)*0.55;rx-=(e.clientY-py)*0.55;
+    rx=Math.max(-80,Math.min(80,rx));px=e.clientX;py=e.clientY;
+    cube.style.transform='rotateX('+rx+'deg) rotateY('+ry+'deg)';
+  });
+  ['pointerup','pointercancel','pointerleave'].forEach(function(ev){
+    cube.addEventListener(ev,function(){dragging=false;});
+  });
+})();
+
+/* =========================================================
+   6) CARD TILT + FLIP
+========================================================= */
+document.querySelectorAll('.card').forEach(function(card){
+  var tilt=card.querySelector('.tilt');if(!tilt)return;
+  card.addEventListener('pointermove',function(e){
+    var r=card.getBoundingClientRect();
+    var x=(e.clientX-r.left)/r.width-0.5;
+    var y=(e.clientY-r.top)/r.height-0.5;
+    tilt.style.transform='rotateY('+(x*14)+'deg) rotateX('+(-y*14)+'deg) translateZ(14px)';
+  });
+  card.addEventListener('pointerleave',function(){tilt.style.transform='';});
+  card.addEventListener('click',function(){
+    card.classList.toggle('flipped');
+    if(card.classList.contains('flipped')) trackCardFlip();
+  });
+});
+
+/* =========================================================
+   7) FILTERS
+========================================================= */
+(function initFilters(){
+  var fb=document.querySelectorAll('.filter-btn');
+  var all=document.querySelectorAll('.card');
+  fb.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      fb.forEach(function(b){b.classList.remove('active');});
+      btn.classList.add('active');
+      var cat=btn.dataset.filter;
+      all.forEach(function(c){
+        if(cat==='all'||c.dataset.cat===cat) c.classList.remove('hidden');
+        else c.classList.add('hidden');
+      });
+    });
+  });
+})();
+
+/* =========================================================
+   8) NAV ACTIVE HIGHLIGHT ON SCROLL
+========================================================= */
+(function initNavHighlight(){
+  var links=document.querySelectorAll('.nav-links a[data-section]');
+  if(!links.length||!('IntersectionObserver' in window))return;
+  var sectionMap={};
+  links.forEach(function(l){sectionMap[l.dataset.section]=l;});
+  var obs=new IntersectionObserver(function(es){
+    es.forEach(function(en){
+      if(en.isIntersecting){
+        links.forEach(function(l){l.classList.remove('active');});
+        var l=sectionMap[en.target.id];
+        if(l) l.classList.add('active');
+      }
+    });
+  },{threshold:.25,rootMargin:'-80px 0px -50% 0px'});
+  Object.keys(sectionMap).forEach(function(id){
+    var s=document.getElementById(id);if(s)obs.observe(s);
+  });
+})();
+
+/* =========================================================
+   9) QUIZ DATA — 120 questions (A1 + A2)
+========================================================= */
+var QUIZ_DATA={
+  pronouns:[
+    {q:'The window is green. ___ is not yellow.',o:['He','She','It'],a:'It',e:'Non-living things take "It".'},
+    {q:'Usama is standing up. ___ is not sitting down.',o:['He','She','It'],a:'He',e:'A male person takes "He".'},
+    {q:'The pencils are in the box. ___ are not on the table.',o:['He','They','We'],a:'They',e:'Plural things take "They".'},
+    {q:'My name is Ahmed. ___ am fifteen years old.',o:['I','Me','My'],a:'I',e:'Subject pronoun before the verb: I am.'},
+    {q:'The children are eating apples. They are eating ___ in the room.',o:['them','her','him'],a:'them',e:'Object pronoun for plural: them.'},
+    {q:'We finished our homework. We finished it by ___.',o:['ourselves','themselves','yourself'],a:'ourselves',e:'Reflexive pronoun matching "We".'},
+    {q:'___ girls are playing basketball.',o:['Those','This','That'],a:'Those',e:'Plural far → Those.'},
+    {q:'This pen is ___. (my / mine)',o:['my','mine','me'],a:'mine',e:'Possessive pronoun: mine.'},
+    {q:'Huda is my sister. ___ is a nurse.',o:['He','She','It'],a:'She',e:'Female person → She.'},
+    {q:'Sara and I are friends. ___ play together every day.',o:['We','They','You'],a:'We',e:'"Sara and I" = We.'},
+    {q:'The cat is hungry. ___ wants food.',o:['He','She','It'],a:'It',e:'Animals take "It" when gender is unknown.'},
+    {q:'Look at ___. He is my brother.',o:['he','him','his'],a:'him',e:'After a preposition use object pronoun.'},
+    {q:'This book belongs to me. It is ___.',o:['my','mine','me'],a:'mine',e:'Possessive pronoun: mine.'},
+    {q:'Ahmed and Omar are students. ___ study English.',o:['He','They','We'],a:'They',e:'Two males → They.'},
+    {q:'My mother called ___.',o:['I','me','my'],a:'me',e:'Object pronoun after verb: me.'},
+    {q:'I made this cake ___.',o:['myself','yourself','herself'],a:'myself',e:'Reflexive matching "I".'},
+    {q:'___ is my new car.',o:['This','These','Those'],a:'This',e:'Singular near → This.'},
+    {q:'Are these pens ___?',o:['your','yours','you'],a:'yours',e:'Possessive pronoun: yours.'},
+    {q:'The teacher gave ___ a book.',o:['we','us','our'],a:'us',e:'Object pronoun after verb: us.'},
+    {q:'Ali and Hamza like football. ___ play every Friday.',o:['We','They','He'],a:'They',e:'Two people → They.'}
+  ],
+  verbs:[
+    {q:'I ___ a teacher.',o:['am','is','are'],a:'am',e:'I am.'},
+    {q:'They ___ students five years ago.',o:['was','were','are'],a:'were',e:'Past plural: were.'},
+    {q:'He ___ gone home.',o:['have','has','had'],a:'has',e:'He has + Past Participle.'},
+    {q:'You ___ help the old man. (advice)',o:['should','are','do'],a:'should',e:'Modal verb: should.'},
+    {q:'The past participle of "sing" is ___.',o:['sang','sung','singing'],a:'sung',e:'sing – sang – sung.'},
+    {q:'___ you like coffee?',o:['Do','Does','Did'],a:'Do',e:'Do + you + base verb.'},
+    {q:'She ___ to school every day.',o:['go','goes','going'],a:'goes',e:'Present simple 3rd person: goes.'},
+    {q:'We ___ football yesterday.',o:['play','played','playing'],a:'played',e:'Past simple: played.'},
+    {q:'They ___ TV when I arrived.',o:['watch','watched','were watching'],a:'were watching',e:'Past continuous: were + V-ing.'},
+    {q:'I ___ my homework already.',o:['finish','finished','have finished'],a:'have finished',e:'Present perfect with already.'},
+    {q:'He ___ three languages.',o:['speak','speaks','speaking'],a:'speaks',e:'3rd person singular: speaks.'},
+    {q:'___ she work here?',o:['Do','Does','Is'],a:'Does',e:'Does + she + base verb.'},
+    {q:'The book ___ on the table.',o:['is','are','be'],a:'is',e:'Singular subject: is.'},
+    {q:'We ___ to visit Paris next year.',o:['want','wants','wanting'],a:'want',e:'We want — plural base.'},
+    {q:'I ___ born in 1995.',o:['am','was','were'],a:'was',e:'I was — past singular.'},
+    {q:'She ___ a new phone last week.',o:['buy','bought','buying'],a:'bought',e:'Past simple of buy.'},
+    {q:'They ___ in London for 5 years.',o:['live','lived','have lived'],a:'have lived',e:'Present perfect with for.'},
+    {q:'You ___ study harder.',o:['must','musts','musting'],a:'must',e:'Modal verbs have no -s.'},
+    {q:'We ___ going to the beach tomorrow.',o:['is','am','are'],a:'are',e:'We are.'},
+    {q:'He ___ his keys yesterday.',o:['lose','lost','losing'],a:'lost',e:'Past simple of lose.'},
+    {q:'The children ___ in the garden now.',o:['play','plays','are playing'],a:'are playing',e:'Present continuous for now.'},
+    {q:'I ___ never been to Japan.',o:['have','has','had'],a:'have',e:'I have + never + PP.'},
+    {q:'They ___ have arrived by now.',o:['must','might','can'],a:'must',e:'Deduction: must have + PP.'},
+    {q:'I wish I ___ fly.',o:['can','could','would'],a:'could',e:'Wish + could for present unreal.'},
+    {q:'Ahmed ___ at 6 every morning.',o:['wake','wakes','woke'],a:'wakes',e:'Habit, 3rd person.'}
+  ],
+  tenses:[
+    {q:'He always ___ to France.',o:['travel','travels','travelling'],a:'travels',e:'Present simple, 3rd person.'},
+    {q:'Samy ___ me yesterday.',o:['visits','visited','visiting'],a:'visited',e:'Past simple.'},
+    {q:'He ___ to France now.',o:['travels','is travelling','travelled'],a:'is travelling',e:'Present continuous for now.'},
+    {q:'I ___ my homework when he called.',o:['was doing','am doing','do'],a:'was doing',e:'Past continuous interrupted.'},
+    {q:'He ___ gone home.',o:['have','has','had'],a:'has',e:'Present perfect: has + PP.'},
+    {q:'He ___ left before I arrived.',o:['has','had','was'],a:'had',e:'Past perfect.'},
+    {q:'We ___ visit you tomorrow.',o:['shall','did','were'],a:'shall',e:'Future with shall/will.'},
+    {q:'She ___ her homework every evening.',o:['do','does','is doing'],a:'does',e:'Present simple 3rd person.'},
+    {q:'They ___ to the cinema last night.',o:['go','went','going'],a:'went',e:'Past simple of go.'},
+    {q:'Look! It ___.',o:['rain','rains','is raining'],a:'is raining',e:'Present continuous for now.'},
+    {q:'We ___ dinner when the phone rang.',o:['have','had','were having'],a:'were having',e:'Past continuous interrupted.'},
+    {q:'I ___ this movie three times.',o:['see','saw','have seen'],a:'have seen',e:'Present perfect: have + PP.'},
+    {q:'By the time we arrived, the film ___.',o:['started','had started','was starting'],a:'had started',e:'Past perfect.'},
+    {q:'I ___ you tomorrow.',o:['see','saw','will see'],a:'will see',e:'Future simple.'},
+    {q:'She usually ___ coffee in the morning.',o:['drink','drinks','drinking'],a:'drinks',e:'Habit, 3rd person.'},
+    {q:'It ___ heavily yesterday.',o:['rain','rained','raining'],a:'rained',e:'Past simple.'},
+    {q:'I ___ to Paris next month.',o:['go','went','am going'],a:'am going',e:'Present continuous for future plan.'},
+    {q:'They ___ here since 2020.',o:['live','lived','have lived'],a:'have lived',e:'Present perfect with since.'},
+    {q:'He ___ a shower when the lights went out.',o:['takes','took','was taking'],a:'was taking',e:'Past continuous interrupted.'},
+    {q:'She ___ already ___ her lunch.',o:['has...eaten','had...eaten','have...eat'],a:'has...eaten',e:'Present perfect with already.'},
+    {q:'We ___ the news yesterday.',o:['hear','heard','hearing'],a:'heard',e:'Past simple of hear.'},
+    {q:'He ___ for three hours.',o:['study','studied','has been studying'],a:'has been studying',e:'Present perfect continuous.'},
+    {q:'They ___ to Japan twice.',o:['go','went','have been'],a:'have been',e:'Present perfect for experience.'},
+    {q:'I ___ dinner at 8 pm yesterday.',o:['eat','ate','was eating'],a:'was eating',e:'Past continuous for interrupted action.'},
+    {q:'She ___ me for years.',o:['know','knows','has known'],a:'has known',e:'Present perfect with for.'},
+    {q:'The train ___ at 9:00 am tomorrow.',o:['leaves','left','will leave'],a:'will leave',e:'Future simple.'},
+    {q:'When I was young, I ___ swim very well.',o:['can','could','would'],a:'could',e:'Past ability: could.'},
+    {q:'I ___ never seen such a beautiful place.',o:['have','has','had'],a:'have',e:'Present perfect.'},
+    {q:'It ___ since morning.',o:['rains','rained','has been raining'],a:'has been raining',e:'Present perfect continuous.'},
+    {q:'He ___ the car when I saw him.',o:['washes','washed','was washing'],a:'was washing',e:'Past continuous.'}
+  ],
+  grammar:[
+    {q:'If it rains, I ___ stay home.',o:['will','would','had'],a:'will',e:'First conditional: If + present, will + base.'},
+    {q:'They ___ given a good lesson yesterday.',o:['was','were','are'],a:'were',e:'Passive past plural.'},
+    {q:'"I am tired," he said. → He said he ___ tired.',o:['is','was','will be'],a:'was',e:'Reported speech backshifts.'},
+    {q:'This is the ___ beautiful garden.',o:['more','most','much'],a:'most',e:'Superlative.'},
+    {q:'Which is a passive sentence?',o:['He wrote the letter.','The letter was written.','He is writing.'],a:'The letter was written.',e:'Passive: be + past participle.'},
+    {q:'She is ___ than her sister.',o:['tall','taller','tallest'],a:'taller',e:'Comparative: taller.'},
+    {q:'He is the ___ student in the class.',o:['smart','smarter','smartest'],a:'smartest',e:'Superlative.'},
+    {q:'If I were you, I ___ study more.',o:['will','would','was'],a:'would',e:'Second conditional.'},
+    {q:'I have ___ finished my work.',o:['already','yet','still'],a:'already',e:'Already in positive.'},
+    {q:'She hasn\u2019t arrived ___.',o:['already','yet','still'],a:'yet',e:'Yet in negative.'},
+    {q:'They are going ___ the library.',o:['to','at','in'],a:'to',e:'Go to a place.'},
+    {q:'The book is ___ the table.',o:['on','in','at'],a:'on',e:'On the surface.'},
+    {q:'I was born ___ 1995.',o:['on','in','at'],a:'in',e:'Years take in.'},
+    {q:'The meeting is ___ Monday.',o:['on','in','at'],a:'on',e:'Days take on.'},
+    {q:'She is good ___ math.',o:['at','in','on'],a:'at',e:'Good at.'},
+    {q:'If he ___ harder, he would pass.',o:['studies','studied','would study'],a:'studied',e:'Second conditional: past.'},
+    {q:'If I ___ known, I would have helped.',o:['have','had','would'],a:'had',e:'Third conditional: had + PP.'},
+    {q:'This is the book ___ I told you about.',o:['who','which','what'],a:'which',e:'Relative for things.'},
+    {q:'The man ___ lives next door is a doctor.',o:['who','which','what'],a:'who',e:'Relative for people.'},
+    {q:'I don\u2019t know ___ he is.',o:['who','which','what'],a:'who',e:'Who for people.'},
+    {q:'They ___ play football after school.',o:['used to','use to','using to'],a:'used to',e:'Past habit: used to + base.'},
+    {q:'She is used to ___ up early.',o:['get','getting','got'],a:'getting',e:'Be used to + V-ing.'},
+    {q:'The letter ___ by Ahmed yesterday.',o:['wrote','was written','is written'],a:'was written',e:'Passive past.'},
+    {q:'He asked me if I ___ busy.',o:['am','was','will be'],a:'was',e:'Reported speech backshift.'},
+    {q:'"Where do you live?" → He asked me where I ___.',o:['live','lived','am living'],a:'lived',e:'Reported speech backshift.'}
+  ],
+  mixed:[
+    {q:'___ am a student.',o:['I','Me','My'],a:'I',e:'Subject pronoun.'},
+    {q:'She ___ a doctor.',o:['am','is','are'],a:'is',e:'She is.'},
+    {q:'He ___ to France every year.',o:['travel','travels','travelled'],a:'travels',e:'Present simple 3rd person.'},
+    {q:'They ___ given a lesson yesterday.',o:['was','were','are'],a:'were',e:'Passive past plural.'},
+    {q:'I blamed ___.',o:['me','myself','mine'],a:'myself',e:'Reflexive: myself.'},
+    {q:'If I had known, I ___ have come.',o:['will','would','had'],a:'would',e:'Third conditional: would have + PP.'},
+    {q:'The plural of "this" is ___.',o:['that','these','those'],a:'these',e:'Near plural: these.'},
+    {q:'He ___ gone home.',o:['have','has','had'],a:'has',e:'Present perfect: has + PP.'},
+    {q:'The opposite of "big" is ___.',o:['small','tall','large'],a:'small',e:'Big ↔ Small.'},
+    {q:'The past tense of "go" is ___.',o:['goed','went','gone'],a:'went',e:'go – went – gone.'},
+    {q:'"Child" plural is ___.',o:['childs','children','childes'],a:'children',e:'Irregular plural: children.'},
+    {q:'She is ___ than me.',o:['old','older','oldest'],a:'older',e:'Comparative: older.'},
+    {q:'I ___ TV every evening.',o:['watch','watches','watching'],a:'watch',e:'I watch — 1st person.'},
+    {q:'We ___ to the beach last Sunday.',o:['go','went','going'],a:'went',e:'Past simple: went.'},
+    {q:'This is ___ book.',o:['me','my','mine'],a:'my',e:'Possessive adjective: my.'},
+    {q:'He ___ his keys yesterday.',o:['lose','lost','losing'],a:'lost',e:'Past simple: lost.'},
+    {q:'There ___ many books on the shelf.',o:['is','are','be'],a:'are',e:'Plural subject → are.'},
+    {q:'She has been studying ___ three hours.',o:['for','since','at'],a:'for',e:'For + duration.'},
+    {q:'"Quick" is an adjective; its adverb is ___.',o:['quickly','quicker','quickest'],a:'quickly',e:'Add -ly for adverbs.'},
+    {q:'The comparative of "good" is ___.',o:['gooder','better','best'],a:'better',e:'Irregular: good → better.'}
+  ]
+};
+
+var quizEl=document.getElementById('quiz');
+var barEl=document.getElementById('bar');
+var scoreEl=document.getElementById('score');
+var answeredCount=0, correctCount=0;
+
+function renderQuiz(key){
+  quizEl.innerHTML='';
+  answeredCount=0;correctCount=0;
+  barEl.style.width='0%';
+  scoreEl.textContent='Score: 0 / 0';
+
+  var items=QUIZ_DATA[key];
+  items.forEach(function(item,i){
+    var box=document.createElement('div');
+    box.className='q';
+    box.innerHTML='<p>'+(i+1)+'. '+item.q+'</p><div class="opts"></div><div class="fb" style="display:none"></div>';
+    var opts=box.querySelector('.opts');
+
+    item.o.forEach(function(op){
+      var b=document.createElement('button');
+      b.className='opt';b.textContent=op;
+      b.addEventListener('click',function(){
+        if(box.dataset.done)return;
+        box.dataset.done='1';answeredCount++;
+        Array.prototype.forEach.call(opts.children,function(x){
+          x.disabled=true;
+          if(x.textContent===item.a) x.classList.add('correct');
+        });
+        if(op===item.a){correctCount++;trackQuizCorrect();}
+        else b.classList.add('wrong');
+
+        var fb=box.querySelector('.fb');
+        fb.style.display='block';
+        fb.style.color=op===item.a?'#8ef7ef':'#ffb8d5';
+        fb.textContent=(op===item.a?'✔ Correct — ':'✘ Not quite — ')+item.e;
+
+        barEl.style.width=(answeredCount/items.length*100)+'%';
+        scoreEl.textContent='Score: '+correctCount+' / '+answeredCount;
+
+        if(answeredCount===items.length){
+          scoreEl.textContent='Final score: '+correctCount+' / '+items.length+
+            (correctCount===items.length?' 🎉 Perfect!':' — review and try again!');
+        }
+      });
+      opts.appendChild(b);
+    });
+    quizEl.appendChild(box);
+  });
+}
+
+document.querySelectorAll('.qtab').forEach(function(tab){
+  tab.addEventListener('click',function(){
+    document.querySelectorAll('.qtab').forEach(function(t){t.classList.remove('active');});
+    tab.classList.add('active');
+    renderQuiz(tab.dataset.quiz);
+  });
+});
+renderQuiz('pronouns');
+
+/* =========================================================
+   10) VOCABULARY — 135 match pairs + 105 scramble words
+========================================================= */
+var MATCH_PAIRS=[
+  {en:'Doctor',ar:'طبيب'},{en:'Teacher',ar:'مُدرِّس'},{en:'Friend',ar:'صديق'},
+  {en:'Yesterday',ar:'بالأمس'},{en:'Tomorrow',ar:'غداً'},{en:'Student',ar:'طالب'},
+  {en:'Always',ar:'دائماً'},{en:'Clever',ar:'ذكي'},{en:'Travel',ar:'يسافر'},
+  {en:'Visit',ar:'يزور'},{en:'Garden',ar:'حديقة'},{en:'Nurse',ar:'ممرضة'},
+  {en:'Angry',ar:'غاضب'},{en:'Book',ar:'كتاب'},{en:'Pen',ar:'قلم'},
+  {en:'House',ar:'منزل'},{en:'School',ar:'مدرسة'},{en:'Water',ar:'ماء'},
+  {en:'Bread',ar:'خبز'},{en:'Milk',ar:'حليب'},{en:'Coffee',ar:'قهوة'},
+  {en:'Apple',ar:'تفاحة'},{en:'Car',ar:'سيارة'},{en:'Bus',ar:'حافلة'},
+  {en:'Train',ar:'قطار'},{en:'Phone',ar:'هاتف'},{en:'Computer',ar:'حاسوب'},
+  {en:'Table',ar:'طاولة'},{en:'Chair',ar:'كرسي'},{en:'Door',ar:'باب'},
+  {en:'Window',ar:'نافذة'},{en:'Tree',ar:'شجرة'},{en:'Sun',ar:'شمس'},
+  {en:'Moon',ar:'قمر'},{en:'Star',ar:'نجمة'},{en:'Rain',ar:'مطر'},
+  {en:'Snow',ar:'ثلج'},{en:'Day',ar:'يوم'},{en:'Night',ar:'ليل'},
+  {en:'Morning',ar:'صباح'},{en:'Evening',ar:'مساء'},{en:'Week',ar:'أسبوع'},
+  {en:'Month',ar:'شهر'},{en:'Year',ar:'سنة'},{en:'Hour',ar:'ساعة'},
+  {en:'Time',ar:'وقت'},{en:'Work',ar:'عمل'},{en:'Play',ar:'يلعب'},
+  {en:'Eat',ar:'يأكل'},{en:'Drink',ar:'يشرب'},{en:'Sleep',ar:'ينام'},
+  {en:'Run',ar:'يركض'},{en:'Walk',ar:'يمشي'},{en:'See',ar:'يرى'},
+  {en:'Look',ar:'ينظر'},{en:'Hear',ar:'يسمع'},{en:'Speak',ar:'يتحدث'},
+  {en:'Read',ar:'يقرأ'},{en:'Write',ar:'يكتب'},{en:'Learn',ar:'يتعلم'},
+  {en:'Help',ar:'يساعد'},{en:'Love',ar:'يحب'},{en:'Want',ar:'يريد'},
+  {en:'Need',ar:'يحتاج'},{en:'Know',ar:'يعرف'},{en:'Think',ar:'يفكر'},
+  {en:'Understand',ar:'يفهم'},{en:'Happy',ar:'سعيد'},{en:'Sad',ar:'حزين'},
+  {en:'Big',ar:'كبير'},{en:'Small',ar:'صغير'},{en:'Hot',ar:'حار'},
+  {en:'Cold',ar:'بارد'},{en:'Good',ar:'جيد'},{en:'Bad',ar:'سيئ'},
+  {en:'New',ar:'جديد'},{en:'Old',ar:'قديم'},{en:'Young',ar:'شاب'},
+  {en:'Beautiful',ar:'جميل'},{en:'Easy',ar:'سهل'},{en:'Difficult',ar:'صعب'},
+  {en:'Fast',ar:'سريع'},{en:'Slow',ar:'بطيء'},{en:'Red',ar:'أحمر'},
+  {en:'Blue',ar:'أزرق'},{en:'Green',ar:'أخضر'},{en:'Yellow',ar:'أصفر'},
+  {en:'Black',ar:'أسود'},{en:'White',ar:'أبيض'},{en:'Arrive',ar:'يصل'},
+  {en:'Leave',ar:'يغادر'},{en:'Start',ar:'يبدأ'},{en:'Finish',ar:'ينتهي'},
+  {en:'Open',ar:'يفتح'},{en:'Close',ar:'يغلق'},{en:'Remember',ar:'يتذكر'},
+  {en:'Forget',ar:'ينسى'},{en:'Buy',ar:'يشتري'},{en:'Sell',ar:'يبيع'},
+  {en:'Pay',ar:'يدفع'},{en:'Choose',ar:'يختار'},{en:'Decide',ar:'يقرر'},
+  {en:'Explain',ar:'يشرح'},{en:'Answer',ar:'يجيب'},{en:'Ask',ar:'يسأل'},
+  {en:'Question',ar:'سؤال'},{en:'Problem',ar:'مشكلة'},{en:'Money',ar:'مال'},
+  {en:'Price',ar:'سعر'},{en:'Market',ar:'سوق'},{en:'Shop',ar:'متجر'},
+  {en:'Restaurant',ar:'مطعم'},{en:'Hotel',ar:'فندق'},{en:'Airport',ar:'مطار'},
+  {en:'Station',ar:'محطة'},{en:'Weather',ar:'طقس'},{en:'Holiday',ar:'عطلة'},
+  {en:'Birthday',ar:'عيد ميلاد'},{en:'Party',ar:'حفلة'},{en:'Present',ar:'هدية'},
+  {en:'Ticket',ar:'تذكرة'},{en:'Journey',ar:'رحلة'},{en:'Breakfast',ar:'فطور'},
+  {en:'Lunch',ar:'غداء'},{en:'Dinner',ar:'عشاء'},{en:'Hungry',ar:'جائع'},
+  {en:'Thirsty',ar:'عطشان'},{en:'Tired',ar:'متعب'},{en:'Busy',ar:'مشغول'},
+  {en:'Free',ar:'حر'},{en:'Careful',ar:'حذر'},{en:'Dangerous',ar:'خطير'},
+  {en:'Safe',ar:'آمن'},{en:'Quiet',ar:'هادئ'},{en:'Noisy',ar:'صاخب'}
+];
+
+var SCRAMBLE_WORDS=[
+  {word:'DOCTOR',hint:'طبيب'},{word:'TEACHER',hint:'مُدرِّس'},{word:'GARDEN',hint:'حديقة'},
+  {word:'TRAVEL',hint:'يسافر'},{word:'FRIEND',hint:'صديق'},{word:'YESTERDAY',hint:'بالأمس'},
+  {word:'TOMORROW',hint:'غداً'},{word:'STUDENT',hint:'طالب'},{word:'ALWAYS',hint:'دائماً'},
+  {word:'CLEVER',hint:'ذكي'},{word:'NURSE',hint:'ممرضة'},{word:'ANGRY',hint:'غاضب'},
+  {word:'WATER',hint:'ماء'},{word:'BREAD',hint:'خبز'},{word:'MILK',hint:'حليب'},
+  {word:'COFFEE',hint:'قهوة'},{word:'APPLE',hint:'تفاحة'},{word:'COMPUTER',hint:'حاسوب'},
+  {word:'PHONE',hint:'هاتف'},{word:'WINDOW',hint:'نافذة'},{word:'MORNING',hint:'صباح'},
+  {word:'EVENING',hint:'مساء'},{word:'SCHOOL',hint:'مدرسة'},{word:'PENCIL',hint:'قلم رصاص'},
+  {word:'HOUSE',hint:'منزل'},{word:'FAMILY',hint:'عائلة'},{word:'MOTHER',hint:'أم'},
+  {word:'FATHER',hint:'أب'},{word:'BROTHER',hint:'أخ'},{word:'SISTER',hint:'أخت'},
+  {word:'ANIMAL',hint:'حيوان'},{word:'FLOWER',hint:'زهرة'},{word:'YELLOW',hint:'أصفر'},
+  {word:'ORANGE',hint:'برتقال'},{word:'PURPLE',hint:'بنفسجي'},{word:'WINTER',hint:'شتاء'},
+  {word:'SUMMER',hint:'صيف'},{word:'SPRING',hint:'ربيع'},{word:'AUTUMN',hint:'خريف'},
+  {word:'MONKEY',hint:'قرد'},{word:'BANANA',hint:'موزة'},{word:'CHEESE',hint:'جبن'},
+  {word:'BUTTER',hint:'زبدة'},{word:'DINNER',hint:'عشاء'},{word:'BREAKFAST',hint:'فطور'},
+  {word:'KITCHEN',hint:'مطبخ'},{word:'BEDROOM',hint:'غرفة نوم'},{word:'HOSPITAL',hint:'مستشفى'},
+  {word:'LIBRARY',hint:'مكتبة'},{word:'RESTAURANT',hint:'مطعم'},{word:'AIRPORT',hint:'مطار'},
+  {word:'STATION',hint:'محطة'},{word:'JOURNEY',hint:'رحلة'},{word:'HOLIDAY',hint:'عطلة'},
+  {word:'BIRTHDAY',hint:'عيد ميلاد'},{word:'PRESENT',hint:'هدية'},{word:'TICKET',hint:'تذكرة'},
+  {word:'REMEMBER',hint:'يتذكر'},{word:'FORGET',hint:'ينسى'},{word:'EXPLAIN',hint:'يشرح'},
+  {word:'UNDERSTAND',hint:'يفهم'},{word:'BEAUTIFUL',hint:'جميل'},{word:'DANGEROUS',hint:'خطير'},
+  {word:'DIFFICULT',hint:'صعب'},{word:'COMFORTABLE',hint:'مريح'},{word:'INTERESTING',hint:'مثير'},
+  {word:'IMPORTANT',hint:'مهم'},{word:'WONDERFUL',hint:'رائع'},{word:'QUESTION',hint:'سؤال'},
+  {word:'ANSWER',hint:'جواب'},{word:'PROBLEM',hint:'مشكلة'},{word:'DECISION',hint:'قرار'},
+  {word:'LANGUAGE',hint:'لغة'},{word:'ENGLISH',hint:'إنجليزي'},{word:'ARABIC',hint:'عربي'},
+  {word:'COUSIN',hint:'ابن عم'},{word:'GRANDFATHER',hint:'جد'},{word:'GRANDMOTHER',hint:'جدة'},
+  {word:'NEIGHBOR',hint:'جار'},{word:'STRANGER',hint:'غريب'},{word:'ENGINEER',hint:'مهندس'},
+  {word:'LAWYER',hint:'محامي'},{word:'DRIVER',hint:'سائق'},{word:'FARMER',hint:'مزارع'},
+  {word:'MUSIC',hint:'موسيقى'},{word:'GUITAR',hint:'جيتار'},{word:'PIANO',hint:'بيانو'},
+  {word:'CAMERA',hint:'كاميرا'},{word:'PICTURE',hint:'صورة'},{word:'WEEKEND',hint:'عطلة أسبوعية'},
+  {word:'BICYCLE',hint:'دراجة'},{word:'UMBRELLA',hint:'مظلة'},{word:'POCKET',hint:'جيب'},
+  {word:'JACKET',hint:'سترة'},{word:'TROUSERS',hint:'بنطال'},{word:'SHOES',hint:'حذاء'},
+  {word:'SANDALS',hint:'صنادل'},{word:'SCARF',hint:'وشاح'},{word:'HAT',hint:'قبعة'},
+  {word:'GLOVES',hint:'قفازات'},{word:'WATCH',hint:'ساعة يد'},{word:'NECKLACE',hint:'قلادة'},
+  {word:'RING',hint:'خاتم'},{word:'EARRING',hint:'قرط'},{word:'BRACELET',hint:'سوار'}
+];
+
+/* =========================================================
+   11) GAMES
+========================================================= */
+var gamePanel=document.getElementById('gamePanel');
+var examTimer=null;
+
+function startExam(){
+  if(examTimer)clearInterval(examTimer);
+  var all=[];
+  ['pronouns','verbs','tenses','grammar','mixed'].forEach(function(k){
+    QUIZ_DATA[k].forEach(function(q){all.push(q);});
+  });
+  for(var i=all.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=all[i];all[i]=all[j];all[j]=t;}
+  var pool=all.slice(0,10);
+  var idx=0,score=0,timeLeft=60;
+
+  gamePanel.innerHTML=
+    '<div class="exam-header">'+
+      '<div class="exam-score" id="examScore">0<small>correct</small></div>'+
+      '<div class="timer-wrap"><div class="lbl">Time Left — 60s</div>'+
+      '<div class="timer-bar" id="timerBar"><i style="width:100%"></i></div></div>'+
+    '</div><div id="examBody"></div>';
+
+  function endExam(reason){
+    if(examTimer)clearInterval(examTimer);
+    trackGamePlayed();
+    var grade=score>=8?'🏆 Excellent!':score>=5?'💪 Good effort!':'📚 Keep practising!';
+    document.getElementById('examBody').innerHTML=
+      '<div style="text-align:center;padding:20px 0">'+
+        '<div style="font-size:3rem;font-weight:800;'+
+          'background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink));'+
+          '-webkit-background-clip:text;background-clip:text;color:transparent">'+
+          score+'/'+(idx||1)+'</div>'+
+        '<p style="color:var(--muted);margin:8px 0 22px">'+grade+
+          (reason==='time'?' (time up)':'')+'</p>'+
+        '<button class="btn primary" id="examAgain">Play Again</button></div>';
+    document.getElementById('examAgain').addEventListener('click',startExam);
+  }
+
+  function renderQuestion(){
+    if(idx>=pool.length){endExam('done');return;}
+    var q=pool[idx];
+    document.getElementById('examBody').innerHTML=
+      '<div class="q"><p>'+(idx+1)+'. '+q.q+'</p>'+
+      '<div class="opts" id="examOpts"></div>'+
+      '<div class="fb" id="examFb" style="display:none"></div></div>';
+    var opts=document.getElementById('examOpts');
+    q.o.forEach(function(op){
+      var b=document.createElement('button');
+      b.className='opt';b.textContent=op;
+      b.addEventListener('click',function(){
+        if(b.disabled)return;
+        Array.prototype.forEach.call(opts.children,function(x){
+          x.disabled=true;
+          if(x.textContent===q.a) x.classList.add('correct');
+        });
+        var fb=document.getElementById('examFb');fb.style.display='block';
+        if(op===q.a){
+          score++;
+          document.getElementById('examScore').innerHTML=score+'<small>correct</small>';
+          fb.style.color='#8ef7ef';fb.textContent='✔ Correct!';
+        } else {
+          b.classList.add('wrong');fb.style.color='#ffb8d5';fb.textContent='✘ '+q.e;
+        }
+        idx++;
+        setTimeout(function(){if(timeLeft>0)renderQuestion();},850);
+      });
+      opts.appendChild(b);
+    });
+  }
+
+  renderQuestion();
+  examTimer=setInterval(function(){
+    timeLeft--;
+    var bar=document.getElementById('timerBar');
+    if(!bar){clearInterval(examTimer);return;}
+    bar.querySelector('i').style.width=(timeLeft/60*100)+'%';
+    bar.parentElement.querySelector('.lbl').textContent='Time Left — '+timeLeft+'s';
+    if(timeLeft<=10)bar.classList.add('danger');
+    if(timeLeft<=0)endExam('time');
+  },1000);
+}
+
+function startMatch(){
+  var round=MATCH_PAIRS.slice().sort(function(){return Math.random()-0.5;}).slice(0,6);
+  var left=round.map(function(p,i){return {id:i,text:p.en};});
+  var right=round.map(function(p,i){return {id:i,text:p.ar};})
+    .sort(function(){return Math.random()-0.5;});
+  var selEn=null,selAr=null,matched=0,moves=0,startTime=Date.now();
+
+  gamePanel.innerHTML=
+    '<div class="exam-header">'+
+      '<div class="exam-score" id="matchScore">0 / 6<small>matched</small></div>'+
+      '<div class="timer-wrap"><div class="lbl">Moves</div>'+
+      '<div class="exam-score" id="matchMoves" style="font-size:1.4rem">0</div></div></div>'+
+    '<div class="match-grid"><div class="match-col" id="matchLeft"></div>'+
+    '<div class="match-col" id="matchRight"></div></div>'+
+    '<p style="text-align:center;color:var(--muted);font-size:.85rem;margin-top:16px">'+
+      'Click an English word, then its Arabic meaning.</p>';
+
+  var L=document.getElementById('matchLeft');
+  var R=document.getElementById('matchRight');
+
+  left.forEach(function(item){
+    var b=document.createElement('button');b.className='match-item';
+    b.textContent=item.text;b.dataset.id=item.id;
+    b.addEventListener('click',function(){select(b,'en');});
+    L.appendChild(b);
+  });
+  right.forEach(function(item){
+    var b=document.createElement('button');b.className='match-item';
+    b.textContent=item.text;b.dataset.id=item.id;
+    b.addEventListener('click',function(){select(b,'ar');});
+    R.appendChild(b);
+  });
+
+  function select(btn,side){
+    if(btn.classList.contains('matched'))return;
+    if(side==='en'){if(selEn)selEn.classList.remove('selected');selEn=btn;}
+    else {if(selAr)selAr.classList.remove('selected');selAr=btn;}
+    btn.classList.add('selected');
+    if(selEn&&selAr){
+      moves++;
+      document.getElementById('matchMoves').textContent=moves;
+      if(selEn.dataset.id===selAr.dataset.id){
+        selEn.classList.remove('selected');selAr.classList.remove('selected');
+        selEn.classList.add('matched');selAr.classList.add('matched');
+        selEn=selAr=null;matched++;
+        document.getElementById('matchScore').innerHTML=matched+' / 6<small>matched</small>';
+        if(matched===6){
+          trackGamePlayed();
+          var secs=Math.round((Date.now()-startTime)/1000);
+          gamePanel.insertAdjacentHTML('beforeend',
+            '<div style="text-align:center;padding:20px 0">'+
+              '<p style="font-size:1.1rem;color:var(--cyan);font-weight:700">'+
+                '🎉 All matched in '+secs+'s with '+moves+' moves!</p>'+
+              '<button class="btn primary" style="margin-top:16px" id="matchAgain">Play Again</button>'+
+            '</div>');
+          document.getElementById('matchAgain').addEventListener('click',startMatch);
+        }
+      } else {
+        var w1=selEn,w2=selAr;selEn=selAr=null;
+        w1.classList.add('wrong');w2.classList.add('wrong');
+        setTimeout(function(){w1.classList.remove('wrong','selected');w2.classList.remove('wrong','selected');},600);
+      }
+    }
+  }
+}
+
+function startScramble(){
+  var pool=SCRAMBLE_WORDS.slice().sort(function(){return Math.random()-0.5;}).slice(0,15);
+  var idx=0,score=0;
+
+  function renderWord(){
+    if(idx>=pool.length){
+      trackGamePlayed();
+      gamePanel.innerHTML=
+        '<div style="text-align:center;padding:20px 0">'+
+          '<div style="font-size:3rem;font-weight:800;'+
+            'background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink));'+
+            '-webkit-background-clip:text;background-clip:text;color:transparent">'+
+            score+'/'+pool.length+'</div>'+
+          '<p style="color:var(--muted);margin:8px 0 22px">'+
+            (score>=12?'🏆 Word master!':score>=8?'💪 Nice work!':'📚 Keep practising!')+
+          '</p>'+
+          '<button class="btn primary" id="scrAgain">Play Again</button></div>';
+      document.getElementById('scrAgain').addEventListener('click',startScramble);
+      return;
+    }
+    var item=pool[idx];
+    var letters=item.word.split('').sort(function(){return Math.random()-0.5;});
+
+    gamePanel.innerHTML=
+      '<div class="exam-header">'+
+        '<div class="exam-score" id="scrScore">'+score+'<small>points</small></div>'+
+        '<div style="color:var(--muted);font-size:.85rem">Word '+(idx+1)+' of '+pool.length+'</div></div>'+
+      '<p style="text-align:center;color:var(--muted);font-size:.9rem;margin-bottom:4px">Clue:</p>'+
+      '<p style="text-align:center;font-size:1.3rem;font-weight:700;color:var(--cyan)">'+item.hint+'</p>'+
+      '<div class="scramble-answer" id="answer"></div>'+
+      '<div class="scramble-word" id="letters"></div>'+
+      '<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">'+
+        '<button class="btn" id="clearBtn">Clear</button>'+
+        '<button class="btn primary" id="checkBtn">Check</button></div>'+
+      '<div class="fb" id="scrFb" style="text-align:center;margin-top:14px"></div>';
+
+    var answerEl=document.getElementById('answer');
+    var lettersEl=document.getElementById('letters');
+    var answer=[];
+
+    var slots=item.word.split('').map(function(){
+      var s=document.createElement('div');s.className='answer-slot';
+      answerEl.appendChild(s);return s;
+    });
+
+    letters.forEach(function(letter){
+      var b=document.createElement('div');
+      b.className='scramble-letter';b.textContent=letter;
+      b.addEventListener('click',function(){
+        if(b.classList.contains('used'))return;
+        if(answer.length>=item.word.length)return;
+        b.classList.add('used');
+        answer.push({letter:letter,el:b});
+        var slot=slots[answer.length-1];
+        slot.textContent=letter;slot.classList.add('filled');
+      });
+      lettersEl.appendChild(b);
+    });
+
+    slots.forEach(function(slot,i){
+      slot.addEventListener('click',function(){
+        if(!answer[i])return;
+        answer[i].el.classList.remove('used');
+        answer.splice(i,1);
+        slots.forEach(function(s,j){
+          if(j<answer.length){s.textContent=answer[j].letter;s.classList.add('filled');}
+          else {s.textContent='';s.classList.remove('filled');}
+        });
+      });
+    });
+
+    document.getElementById('clearBtn').addEventListener('click',function(){
+      answer.forEach(function(a){a.el.classList.remove('used');});
+      answer=[];
+      slots.forEach(function(s){s.textContent='';s.classList.remove('filled');});
+      document.getElementById('scrFb').textContent='';
+    });
+
+    document.getElementById('checkBtn').addEventListener('click',function(){
+      var guess=answer.map(function(a){return a.letter;}).join('');
+      var fb=document.getElementById('scrFb');
+      if(guess===item.word){
+        fb.style.color='#8ef7ef';fb.textContent='✔ Correct! +1 point';
+        score++;
+        document.getElementById('scrScore').innerHTML=score+'<small>points</small>';
+        setTimeout(function(){idx++;renderWord();},950);
+      } else if(answer.length<item.word.length){
+        fb.style.color='#ffb8d5';fb.textContent='Fill all the letters first.';
+      } else {
+        fb.style.color='#ffb8d5';fb.textContent='✘ Not quite — try again.';
+      }
+    });
+  }
+  renderWord();
+}
+
+document.querySelectorAll('.gtab').forEach(function(tab){
+  tab.addEventListener('click',function(){
+    document.querySelectorAll('.gtab').forEach(function(t){t.classList.remove('active');});
+    tab.classList.add('active');
+    if(examTimer)clearInterval(examTimer);
+    var g=tab.dataset.game;
+    if(g==='exam')startExam();
+    else if(g==='match')startMatch();
+    else if(g==='scramble')startScramble();
+  });
+});
+startExam();
+
+/* =========================================================
+   12) PDFs
+========================================================= */
+var PDF_DATA={
+  part1:{name:'English-by-Omar-Part1-Pronouns.pdf',lines:[
+    'English by Omar - Part 1: Pronouns','====================================','',
+    '1. PERSONAL PRONOUNS','   Subject: I, you, he, she, it, we, they',
+    '   Object:  me, you, him, her, it, us, them','',
+    '2. POSSESSIVE PRONOUNS','   Adjectives: my, your, his, her, its, our, their',
+    '   Pronouns:   mine, yours, his, hers, its, ours, theirs','',
+    '3. REFLEXIVE PRONOUNS','   myself, yourself, himself, herself, itself,',
+    '   ourselves, yourselves, themselves','',
+    '4. DEMONSTRATIVES','   Near: this / these     Far: that / those',
+    '','Patience is a key to relief.']},
+  part2:{name:'English-by-Omar-Part2-Verbs.pdf',lines:[
+    'English by Omar - Part 2: Verbs','================================','',
+    '1. THE VERB','   Full verbs: travel, visit, give','   Helping verbs: be, do, have','',
+    '2. FORMS OF THE VERB (six forms)','   1. Infinitive .......... (to) play',
+    '   2. Present ............. play','   3. Present + s ......... plays',
+    '   4. Past ................ played','   5. Past participle ..... played',
+    '   6. Present participle .. playing','',
+    '3. VERB TO BE','   Present: am (I) | is (he, she, it) | are (we, you, they)',
+    '   Past:    was (I, he, she, it) | were (we, you, they)','',
+    '4. VERB TO DO','   do / does / did','',
+    '5. VERB TO HAVE','   have / has / had','',
+    '6. DEFECTIVE VERBS','   can, could, may, might, must, should, would','',
+    'Patience is a key to relief.']},
+  part3:{name:'English-by-Omar-Part3-Tenses.pdf',lines:[
+    'English by Omar - Part 3: Tenses','=================================','',
+    '1. PRESENT SIMPLE','   V1 / V1 + s (3rd person)',
+    '   Keywords: always, usually, every day','',
+    '2. PAST SIMPLE','   V2 (past form)','   Keywords: yesterday, ago, last week','',
+    '3. PRESENT CONTINUOUS','   am / is / are + V-ing','   Keywords: now, at the moment','',
+    '4. PAST CONTINUOUS','   was / were + V-ing','   Keywords: while, when','',
+    '5. PRESENT PERFECT','   have / has + Past Participle',
+    '   Keywords: just, already, yet, since, for','',
+    '6. PAST PERFECT','   had + Past Participle','',
+    '7. FUTURE SIMPLE','   will / shall + base verb',
+    '   Keywords: tomorrow, next week','',
+    'Patience is a key to relief.']},
+  part4:{name:'English-by-Omar-Part4-Grammar.pdf',lines:[
+    'English by Omar - Part 4: Grammar','===================================','',
+    '1. CONDITIONAL SENTENCES','   Zero:   If + present, present',
+    '   First:  If + present, will + base','   Second: If + past, would + base',
+    '   Third:  If + had + PP, would have + PP','',
+    '2. ACTIVE AND PASSIVE VOICE','   Active:  subject + verb + object',
+    '   Passive: object + be + PP + by subject','',
+    '3. DIRECT AND INDIRECT SPEECH','   Direct:   "I am tired," he said.',
+    '   Indirect: He said (that) he was tired.','',
+    '4. ADJECTIVES','   Comparative: -er / more + adj',
+    '   Superlative: -est / most + adj','',
+    'Patience is a key to relief.']}
+};
+
+function makePDF(lines){
+  var esc=function(s){return s.replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)');};
+  var stream='BT\n/F1 12 Tf\n50 800 Td\n16 TL\n';
+  lines.forEach(function(l){stream+='('+esc(l)+') Tj\nT*\n';});
+  stream+='ET';
+  var objs=['<< /Type /Catalog /Pages 2 0 R >>',
+    '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+    '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] '+
+      '/Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R >>',
+    '<< /Length '+stream.length+' >>\nstream\n'+stream+'\nendstream',
+    '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>'];
+  var pdf='%PDF-1.4\n',offsets=[];
+  objs.forEach(function(o,i){offsets.push(pdf.length);pdf+=(i+1)+' 0 obj\n'+o+'\nendobj\n';});
+  var xref=pdf.length;
+  pdf+='xref\n0 '+(objs.length+1)+'\n0000000000 65535 f \n';
+  offsets.forEach(function(o){pdf+=String(o).padStart(10,'0')+' 00000 n \n';});
+  pdf+='trailer\n<< /Size '+(objs.length+1)+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF';
+  return new Blob([pdf],{type:'application/pdf'});
+}
+
+function downloadPDF(key){
+  try{
+    var data=PDF_DATA[key];
+    var url=URL.createObjectURL(makePDF(data.lines));
+    var a=document.createElement('a');a.href=url;a.download=data.name;
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(url);},3000);
+  }catch(e){toast('Could not generate PDF.','badge');}
+}
+
+document.querySelectorAll('.pdf').forEach(function(btn){
+  btn.addEventListener('click',function(){downloadPDF(btn.dataset.pdf);});
+});
+
+/* =========================================================
+   13) VIDEO
+========================================================= */
+var VIDEO_URL='';
+var holder=document.getElementById('videoHolder');
+if(holder){
+  holder.addEventListener('click',function(){
+    if(holder.querySelector('iframe'))return;
+    if(!VIDEO_URL){
+      holder.innerHTML='<div class="note">🎬 Add your lesson video link to '+
+        '<code>VIDEO_URL</code> in the script (use a YouTube <b>/embed/</b> link).</div>';
+      return;
+    }
+    holder.innerHTML='<iframe src="'+VIDEO_URL+'" title="Lesson video" allowfullscreen '+
+      'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>';
+  });
+}
+
+/* =========================================================
+   14) INIT
+========================================================= */
+initDailyContent();
+updateGoals();
+</script>
+</body>
+</html>
